@@ -252,7 +252,9 @@ mesmos jobs da CI (compilação, testes e pacotes) e, se todos passarem, cria a
 release com o instalador NSIS, o ZIP, o `.deb` e um `SHA256SUMS.txt`.
 
 1. Atualize a versão em `project(LoudMixer VERSION x.y.z)` no
-   [CMakeLists.txt](../CMakeLists.txt) e faça o merge na `main`.
+   [CMakeLists.txt](../CMakeLists.txt) e em
+   [loudmixer.rc](../resources/loudmixer.rc) (propriedades do `loudmixer.exe`), e
+   faça o merge na `main`.
 2. Crie e envie a tag a partir da `main`:
 
    ```bash

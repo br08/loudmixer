@@ -80,7 +80,7 @@ os binários do último build):
 
 ```powershell
 cd $env:LOCALAPPDATA\loudmixer-build\windows-release
-cpack -G NSIS   # loudmixer-0.1.0-win64.exe (instalador)
+cpack -G NSIS   # loudmixer-<versão>-win64.exe (instalador)
 cpack -G ZIP    # versão portátil
 ```
 

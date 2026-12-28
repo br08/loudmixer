@@ -37,7 +37,7 @@ Vem primeiro porque o pacote com defeito já está publicado.
 - [x] Atualizar a lista de distros no README, no docs/DESENVOLVIMENTO.md e no
       comentário do CMakeLists.txt, e incluir `file` e `dpkg-dev` nas
       dependências de compilação.
-- [ ] Publicar a v0.1.1.
+- [x] Publicar a v0.1.1.
 
 **Pronto quando:** P1 a P5 do RUBRIC são "sim" para a v0.1.1.
 
