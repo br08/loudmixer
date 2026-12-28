@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
 project(LoudMixer
-    VERSION 0.1.1
+    VERSION 0.1.2
     DESCRIPTION "Volume booster per app, device and channel"
     HOMEPAGE_URL "https://github.com/br08/loudmixer"
     LANGUAGES CXX)
