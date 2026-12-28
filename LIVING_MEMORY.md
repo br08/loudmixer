@@ -48,6 +48,19 @@ issues e dos comentários do código.
 
 ## Empacotamento
 
+### Ligar o auto-start por script para testar a atualização no Windows (2026-12-28)
+
+- **Resultado:** o Microsoft Defender acusou `Behavior:Win32/Persistence.A!ml` no
+  `loudmixer.exe` e pôs em quarentena o executável, o atalho, a entrada de
+  auto-start e a chave de desinstalação. O instalador repôs tudo, menos a entrada.
+- **Por quê:** causa provável: um script do PowerShell pôs um executável sem
+  assinatura ([#10](https://github.com/br08/loudmixer/issues/10)) para abrir com o
+  Windows. A detecção veio segundos depois. Não se sabe se ligar a opção pelo app,
+  ou atualizar com ela ligada, também a provoca.
+- **Use:** ainda sem alternativa confirmada. A testar: ligar a opção pelo app e, ao
+  atualizar, conferir os eventos 1116 e 1117 do Defender.
+- **Fonte:** log `Microsoft-Windows-Windows Defender/Operational`, Windows 11.
+
 ### Gerar o `.deb` num contêiner sem o `dpkg-dev` (2026-12-28)
 
 - **Resultado:** o `cpack -G DEB` termina com sucesso, mas o pacote sai sem o campo

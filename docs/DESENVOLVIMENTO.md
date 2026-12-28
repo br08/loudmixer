@@ -216,8 +216,9 @@ desenvolver sem áudio.
 - Reconexão automática do Pulse após o servidor reiniciar.
 - Geração de AppImage e Flatpak (scripts prontos, não executados).
 - Suspender/hibernar.
-- Atualização com o boost ligado, desde que o instalador passou a preservar o
-  *Iniciar com o sistema* (a CI não tem dispositivo de áudio).
+- *Iniciar com o sistema* na atualização, num Windows com o Microsoft Defender
+  ativo. Na única tentativa, ele pôs o app em quarentena e apagou a entrada
+  ([LIVING_MEMORY.md](../LIVING_MEMORY.md)). O boost continuou ligado.
 
 ## Desvios em relação ao plano
 
