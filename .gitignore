@@ -18,3 +18,4 @@ compile_commands.json
 *.deb
 *.tar.gz
 /packaging/linux/flatpak/.flatpak-builder/
+scratch/
