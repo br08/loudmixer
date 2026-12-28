@@ -185,6 +185,10 @@ desenvolver sem áudio.
   picos. O `WasapiApoLiveTest` confirmou dispositivo, canal e app chegando ao
   APO, o limite de 200% e o estado salvo no registro sem administrador. O
   `uninstall` restaurou o dispositivo exatamente como estava.
+- **APO no estágio EFX** (alto-falante Realtek com efeitos do fabricante, no
+  Windows 11 real, com a 0.1.1): a escolha automática caiu no EFX na primeira
+  tentativa. Com um tom baixo, o pico medido pelo APO depois do ganho foi de 0,029
+  em 100% para 0,063 em 200% e voltou a 0,032 em 100%.
 - **Boost pelo app no Windows real**: os botões ligam e desligam o APO (com
   UAC) e indicam quando os aprimoramentos de áudio são desligados nas
   configurações do Windows, com notificação; o app continua funcionando
@@ -204,9 +208,10 @@ desenvolver sem áudio.
 ### O que NÃO foi verificado
 
 - Build com **MSVC** (o toolchain do Windows é o MinGW do MSYS2).
-- **APO** num alto-falante com efeitos do fabricante no estágio EFX (só foi
-  testado num fone Bluetooth, onde ele roda no estágio MFX), em DAC USB e HDMI,
-  e com conteúdo protegido por DRM.
+- **APO no estágio EFX**: a comparação de ouvido do som em 100% com o boost ligado
+  e desligado, o soft-clip com som alto e a restauração do dispositivo ao
+  desligar.
+- **APO** em DAC USB e HDMI, e com conteúdo protegido por DRM.
 - **Backend PipeWire nativo**: compila, mas o ambiente de desenvolvimento não
   tinha daemon PipeWire. Só o caminho de erro foi testado.
 - Reconexão automática do Pulse após o servidor reiniciar.

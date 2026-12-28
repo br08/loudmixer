@@ -986,7 +986,7 @@ int cmdStatus(const std::wstring& target)
     swprintf(line, 512,
              L"  APO carregado: %u Hz, %u canais, %u instância(s) ativa(s)\n"
              L"  ganho: %.0f%%  bypass: %s\n"
-             L"  último segundo: %llu blocos, %llu amostras com áudio, pico entrada %.3f, pico saída %.3f\n"
+             L"  último segundo: %llu blocos, %llu amostras com áudio, pico antes do soft-clip %.3f e na saída %.3f\n"
              L"  total: %llu amostras, %llu com clipping evitado",
              s->sampleRate.load(), s->channels.load(), s->lockedInstances.load(), s->gain.load() * 100.0f,
              s->bypass.load() ? L"sim" : L"não", static_cast<unsigned long long>(hb1 - hb0),

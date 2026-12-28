@@ -46,8 +46,9 @@ Vem primeiro porque o pacote com defeito já está publicado.
 É a etapa 5 da #1. Todas as tarefas são **(manual)**. Em cada dispositivo: ligar o
 boost pelo app, conferir com `loudmixer-apo-setup status` e desligar.
 
-- [ ] Alto-falante Realtek com Dolby: a escolha automática deve cair no EFX (#7).
-      Comparar o som em 100% antes e depois de ligar (#6).
+- [x] Alto-falante Realtek com Dolby: a escolha automática deve cair no EFX (#7).
+- [ ] No mesmo alto-falante: comparar o som em 100% antes e depois de ligar (#6) e
+      conferir que desligar restaura o dispositivo.
 - [ ] DAC USB.
 - [ ] Saída HDMI.
 - [ ] Conteúdo com DRM, no Edge e num app da Microsoft Store (#8).
