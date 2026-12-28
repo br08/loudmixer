@@ -24,7 +24,7 @@ Para desinstalar, use *Configurações > Aplicativos* do Windows. A
 desinstalação tira o boost de todos os dispositivos e restaura a configuração
 de áudio original.
 
-### Linux (Debian 12 / Ubuntu 22.04 ou mais novos)
+### Linux (Debian 12 / Ubuntu 24.04 ou mais novos)
 
 ```bash
 sudo apt install ./loudmixer_<versão>_amd64.deb

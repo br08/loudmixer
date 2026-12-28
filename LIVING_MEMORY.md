@@ -48,18 +48,32 @@ issues e dos comentários do código.
 
 ## Empacotamento
 
+### Gerar o `.deb` num contêiner sem o `dpkg-dev` (2026-12-28)
+
+- **Resultado:** o `cpack -G DEB` termina com sucesso, mas o pacote sai sem o campo
+  `Depends`. Ele passaria no `apt-get install -s` de qualquer distro, e o app não
+  abriria por falta do Qt. O único sinal é o aviso `Using only user-provided
+  dependencies because dpkg-shlibdeps is not found`.
+- **Por quê:** o `dpkg-shlibdeps`, que descobre as dependências, vem no `dpkg-dev`.
+  A imagem `debian:12` não o traz, e o `g++` instalado com
+  `--no-install-recommends` também não.
+- **Use:** instale o `dpkg-dev` e confira o resultado com
+  `dpkg-deb -f <pacote> Depends`, como faz o job `linux` do
+  [ci.yml](.github/workflows/ci.yml).
+- **Fonte:** contêiner `debian:12`, CMake 3.25.1.
+
 ### Gerar o `.deb` no Ubuntu 24.04 para distros mais antigas (2026-12-28)
 
 - **Resultado:** o pacote da v0.1.0 não instala no Debian 12. Ele pede
   `libc6 (>= 2.38)`, `libqt6core6t64` e `libpipewire-0.3-0t64`, que não existem
   lá.
 - **Por quê:** o CPack tira os nomes e as versões das dependências do sistema onde
-  o pacote é gerado, e a CI usa o `ubuntu-24.04`.
+  o pacote é gerado, e a CI usava o `ubuntu-24.04`.
 - **Use:** gere o pacote na distro mais antiga que ele deve atender. Gerado no
-  Debian 12, ele pede `libc6 (>= 2.34)`, e a simulação de instalação passa.
+  Debian 12, ele pede `libc6 (>= 2.34)` e instala no Debian 12 e 13 e no Ubuntu
+  24.04 e 26.04.
 - **Fonte:** `dpkg-deb -f loudmixer_0.1.0_amd64.deb Depends` e
-  `apt-get install -s ./loudmixer_0.1.0_amd64.deb`. A correção está na Fase 5 do
-  [plano](tasks/plan.md).
+  `apt-get install -s ./loudmixer_0.1.0_amd64.deb`.
 
 ### Gerar o `.deb` sem o utilitário `file` (2026-12-28)
 

@@ -10,13 +10,17 @@ on:
 jobs:
   linux:
     runs-on: ubuntu-24.04
+    # O .deb só instala na distro onde foi gerado e nas mais novas: use a mais
+    # antiga das atendidas (lista no job linux-install).
+    container: debian:12
     steps:
       - uses: actions/checkout@v4
       - name: Dependências
+        # file e dpkg-dev: o CPack os usa para descobrir as dependências do .deb.
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build pkg-config g++ \
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            cmake ninja-build pkg-config g++ file dpkg-dev \
             qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
             libpulse-dev libpipewire-0.3-dev libspa-0.2-dev libgtest-dev
       - name: Configurar
@@ -29,10 +33,33 @@ jobs:
         run: ctest --test-dir build --output-on-failure
       - name: Pacote .deb
         run: cd build && cpack -G DEB
+      - name: Pacote declara as dependências
+        # Sem o dpkg-dev, o CPack gera um pacote sem dependências e só avisa.
+        # Esse pacote passaria no linux-install sem instalar o Qt.
+        run: dpkg-deb -f build/*.deb Depends | grep libqt6core6
       - uses: actions/upload-artifact@v4
         with:
           name: loudmixer-linux-deb
           path: build/*.deb
+
+  linux-install:
+    # O .deb instala em cada distro atendida? A lista também está no README.md
+    # e no docs/DESENVOLVIMENTO.md.
+    needs: linux
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: ['debian:12', 'debian:13', 'ubuntu:24.04', 'ubuntu:26.04']
+    container: ${{ matrix.distro }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: loudmixer-linux-deb
+      - name: Simular a instalação
+        run: |
+          apt-get update
+          apt-get install -s ./loudmixer_*.deb
 
   linux-sanitizers:
     runs-on: ubuntu-24.04

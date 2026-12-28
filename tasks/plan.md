@@ -5,7 +5,7 @@ Como construir o que a [spec](../specs/spec.md) pede, em fases.
 - Uma tarefa vira `[x]` quando os critérios do [RUBRIC.md](../RUBRIC.md) que se
   aplicam a ela são todos "sim".
 - **(manual)** precisa de uma pessoa num computador real.
-- **(A1)** a **(A6)** esperam a resposta da questão em aberto de mesmo código na
+- **(A2)** a **(A6)** esperam a resposta da questão em aberto de mesmo código na
   [spec](../specs/spec.md#questões-em-aberto).
 - Os números com `#` são [issues do GitHub](https://github.com/br08/loudmixer/issues).
 
@@ -26,17 +26,17 @@ O que ficou sem verificar está em
 
 Vem primeiro porque o pacote com defeito já está publicado.
 
-- [ ] Definir as distros atendidas **(A1)**.
-- [ ] Gerar o `.deb` na mais antiga delas: rodar o job `linux` do
+- [x] Definir as distros atendidas (decisão D6 da [spec](../specs/spec.md#decisões)).
+- [x] Gerar o `.deb` na mais antiga delas: rodar o job `linux` do
       [ci.yml](../.github/workflows/ci.yml) num contêiner `debian:12`. O
       `release.yml` reaproveita esse job.
-- [ ] Conferir na CI, num contêiner de cada distro atendida, que
+- [x] Conferir na CI, num contêiner de cada distro atendida, que
       `apt-get install -s ./loudmixer_*.deb` passa.
-- [ ] Corrigir o `HOMEPAGE_URL` do [CMakeLists.txt](../CMakeLists.txt): ele aponta
+- [x] Corrigir o `HOMEPAGE_URL` do [CMakeLists.txt](../CMakeLists.txt): ele apontava
       para um repositório que não existe e aparece nos dados do pacote.
-- [ ] Atualizar a lista de distros no README, no docs/DESENVOLVIMENTO.md e no
-      comentário do CMakeLists.txt, e incluir `file` nas dependências de
-      compilação.
+- [x] Atualizar a lista de distros no README, no docs/DESENVOLVIMENTO.md e no
+      comentário do CMakeLists.txt, e incluir `file` e `dpkg-dev` nas
+      dependências de compilação.
 - [ ] Publicar a v0.1.1.
 
 **Pronto quando:** P1 a P5 do RUBRIC são "sim" para a v0.1.1.
