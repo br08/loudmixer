@@ -201,7 +201,9 @@ desenvolver sem áudio.
 - **Início com o sistema na atualização do Windows**: o job `windows-install` da
   CI instala, atualiza e desinstala em modo silencioso, a partir da 0.1.0, da
   0.1.1 e do próprio instalador. Atualizar mantém a opção ligada ou desligada,
-  mesmo quando a pasta muda, e desinstalar a remove.
+  mesmo quando a pasta muda, e desinstalar a remove. No Windows 11 real, com o
+  Microsoft Defender ativo e a opção ligada pelo app, atualizar manteve a opção e o
+  boost em dois dispositivos.
 - **Pacote `.deb`** gerado no Debian 12: instala, e o `loudmixer --help` roda, em
   contêineres do Debian 12 e 13 e do Ubuntu 24.04 e 26.04.
 
@@ -216,9 +218,11 @@ desenvolver sem áudio.
 - Reconexão automática do Pulse após o servidor reiniciar.
 - Geração de AppImage e Flatpak (scripts prontos, não executados).
 - Suspender/hibernar.
-- *Iniciar com o sistema* na atualização, num Windows com o Microsoft Defender
-  ativo. Na única tentativa, ele pôs o app em quarentena e apagou a entrada
-  ([LIVING_MEMORY.md](../LIVING_MEMORY.md)). O boost continuou ligado.
+- Saída da 0.1.0 ou da 0.1.1 com o *Iniciar com o sistema* ligado num Windows com
+  o Microsoft Defender ativo. Com ele ativo, só foi testada a versão atual por cima
+  dela mesma.
+- Desinstalação com o boost ligado, desde que a entrada de auto-start passou a ser
+  apagada só na desinstalação de verdade. Os comandos do boost não mudaram.
 
 ## Desvios em relação ao plano
 

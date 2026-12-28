@@ -55,10 +55,10 @@ issues e dos comentários do código.
   auto-start e a chave de desinstalação. O instalador repôs tudo, menos a entrada.
 - **Por quê:** causa provável: um script do PowerShell pôs um executável sem
   assinatura ([#10](https://github.com/br08/loudmixer/issues/10)) para abrir com o
-  Windows. A detecção veio segundos depois. Não se sabe se ligar a opção pelo app,
-  ou atualizar com ela ligada, também a provoca.
-- **Use:** ainda sem alternativa confirmada. A testar: ligar a opção pelo app e, ao
-  atualizar, conferir os eventos 1116 e 1117 do Defender.
+  Windows. A detecção veio segundos depois.
+- **Use:** ligue a opção pelo app. Assim, no mesmo computador, ligar e atualizar não
+  geraram alerta. Confira os eventos 1116 e 1117 do Defender antes de concluir que o
+  instalador perdeu a entrada.
 - **Fonte:** log `Microsoft-Windows-Windows Defender/Operational`, Windows 11.
 
 ### Gerar o `.deb` num contêiner sem o `dpkg-dev` (2026-12-28)
