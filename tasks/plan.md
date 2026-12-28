@@ -84,6 +84,10 @@ dispositivo EFX e num MFX.
 
 ## Fase 8: distribuição
 
+- [ ] Manter o *Iniciar com o sistema* ao atualizar no Windows, inclusive a partir
+      da 0.1.0 e da 0.1.1, e removê-lo só ao desinstalar. Passa por
+      [Packaging.cmake](../cmake/Packaging.cmake) e pelo job `windows-install` do
+      [ci.yml](../.github/workflows/ci.yml).
 - [ ] Incluir o arquivo de licença e citá-la no README **(A2)**.
 - [ ] Comprar o certificado **(manual)** **(A3)** e assinar na CI, com timestamp, o
       instalador, o `loudmixer.exe`, a `loudmixer_apo.dll` e o

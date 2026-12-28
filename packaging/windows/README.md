@@ -96,7 +96,12 @@ APO é registrado.
 - **Atualizar** (instalar uma versão nova por cima) mantém o boost ligado nos
   dispositivos. O DLL do APO em uso é renomeado e o novo vai para o mesmo
   caminho; o antigo é apagado no próximo boot e o novo passa a valer quando o
-  áudio do Windows reiniciar.
+  áudio do Windows reiniciar. A entrada de auto-start também é mantida e passa a
+  apontar para a pasta da versão nova.
+- O instalador novo roda antes o desinstalador da versão instalada, e o das
+  versões 0.1.0 e 0.1.1 apaga a entrada de auto-start também na atualização. Por
+  isso o instalador a guarda antes e a devolve depois, numa cópia do template
+  NSIS do CPack alterada pelo [Packaging.cmake](../../cmake/Packaging.cmake).
 
 ### MSVC (alternativa, não testada)
 

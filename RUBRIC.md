@@ -51,7 +51,8 @@ Mudanças no `GainProcessor`, na divisão de ganho ou no caminho do áudio.
 
 ## Boost no Windows
 
-De W3 em diante, só num Windows real e com autorização.
+De W3 em diante, só num Windows real e com autorização. A exceção é o job
+*windows-install* da CI, que instala numa máquina descartável.
 
 | | Critério | Como conferir |
 |---|---|---|
@@ -62,7 +63,7 @@ De W3 em diante, só num Windows real e com autorização.
 | W5 | Se nenhum estágio funciona no dispositivo, o `install` sai com o código 3 e o restaura? | `loudmixer-apo-setup install` num dispositivo assim |
 | W6 | O ganho continua valendo com o app fechado e depois de reiniciar o Windows? | À mão |
 | W7 | O app avisa quando o boost cai por fora? | Desligue os aprimoramentos de áudio nas configurações do Windows |
-| W8 | Atualizar mantém o boost ligado, e desinstalar restaura os dispositivos sem sobras? | Instalador gerado, por cima da versão anterior |
+| W8 | Atualizar mantém o boost e o *Iniciar com o sistema* ligados, e desinstalar restaura os dispositivos e remove a entrada de início, sem sobras? | *Iniciar com o sistema*: job *windows-install* da CI. Boost: instalador gerado, por cima da versão anterior |
 | W9 | O teste contra o áudio real passa? | `WasapiApoLiveTest` com `LOUDMIXER_LIVE_TESTS=1` e o boost ligado |
 
 ## Interface

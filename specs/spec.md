@@ -33,7 +33,7 @@ distorção agressiva.
 | R8 | Mudar volume e mudo sem abrir a janela: atalhos globais no Windows, comandos de terminal no Linux | O Wayland não permite atalho global; o comando pode ser associado a uma tecla no ambiente gráfico |
 | R9 | Mostrar dispositivos e apps que aparecem ou somem sem precisar ser reaberto | Fones e apps entram e saem o tempo todo |
 | R10 | Ter interface em português e em inglês | |
-| R11 | Ser instalado por instalador ou ZIP no Windows e por `.deb` no Linux. Atualizar mantém o boost ligado; desinstalar devolve o áudio ao estado original | |
+| R11 | Ser instalado por instalador ou ZIP no Windows e por `.deb` no Linux. Atualizar mantém o boost e o *Iniciar com o sistema* ligados; desinstalar devolve o áudio ao estado original e remove a entrada de início | |
 
 ## Qualidade
 
