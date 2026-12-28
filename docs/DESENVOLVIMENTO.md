@@ -77,10 +77,10 @@ packaging/           linux/ (AppImage, .desktop, Flatpak) · windows/ (NSIS via 
 O projeto traz `CMakePresets.json` para o VS Code (extensão CMake Tools):
 `linux-debug` / `linux-release` e `windows-debug` / `windows-release`.
 
-### Linux (Debian 12 / Ubuntu 22.04+)
+### Linux (Debian 12 / Ubuntu 24.04 ou mais novos)
 
 ```bash
-sudo apt install cmake ninja-build pkg-config g++ \
+sudo apt install cmake ninja-build pkg-config g++ file dpkg-dev \
     qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
     libpulse-dev libpipewire-0.3-dev libspa-0.2-dev libgtest-dev
 
@@ -92,6 +92,10 @@ ctest --preset linux-release
 
 Pacotes: `cd build-linux-release && cpack -G DEB` · AppImage: `packaging/linux/build-appimage.sh`
 · Flatpak: `packaging/linux/flatpak/org.loudmixer.LoudMixer.yml`.
+
+O `.deb` só instala na distro onde foi gerado e nas mais novas. Por isso a CI o
+gera no Debian 12, a mais antiga das atendidas, e simula a instalação no Debian
+12 e 13 e no Ubuntu 24.04 e 26.04.
 
 ### Windows
 
@@ -194,6 +198,8 @@ desenvolver sem áudio.
 - **Cabo virtual** (VB-Audio Cable): testado manualmente no Windows real.
 - **CI no GitHub**: os jobs Linux, Linux com sanitizers e Windows passam e
   geram o `.deb`, o instalador NSIS e o ZIP.
+- **Pacote `.deb`** gerado no Debian 12: instala, e o `loudmixer --help` roda, em
+  contêineres do Debian 12 e 13 e do Ubuntu 24.04 e 26.04.
 
 ### O que NÃO foi verificado
 

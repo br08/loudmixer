@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.24)
 project(LoudMixer
     VERSION 0.1.0
     DESCRIPTION "Volume booster per app, device and channel"
-    HOMEPAGE_URL "https://github.com/loudmixer/loudmixer"
+    HOMEPAGE_URL "https://github.com/br08/loudmixer"
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -23,7 +23,7 @@ option(LOUDMIXER_WARNINGS_AS_ERRORS "Tratar avisos como erros" OFF)
 
 include(cmake/CompilerWarnings.cmake)
 
-# Qt 6.4 é o mínimo testado (Debian 12 / Ubuntu 22.04+). O plano previa 6.5+,
+# Qt 6.4 é o mínimo testado (Debian 12 / Ubuntu 24.04). O plano previa 6.5+,
 # mas nenhuma API usada exige 6.5.
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core)
 if(LOUDMIXER_BUILD_APP)

@@ -77,9 +77,9 @@ De W3 em diante, só num Windows real e com autorização.
 
 | | Critério | Como conferir |
 |---|---|---|
-| P1 | A CI passou nos três jobs no commit da tag? | `gh run list --branch main` |
+| P1 | A CI passou em todos os jobs no commit da tag? | `gh run list --branch main` |
 | P2 | A tag é igual à versão do `project()` no CMakeLists.txt? | O `release.yml` falha se não for |
-| P3 | O `.deb` instala em todas as distros prometidas no README? | `apt-get install -s ./loudmixer_*.deb` em cada uma |
+| P3 | O `.deb` instala em todas as distros prometidas no README? | Jobs *linux-install* da CI, com a mesma lista do README |
 | P4 | O instalador do Windows funciona numa máquina sem o MSYS2? | À mão |
 | P5 | As limitações conhecidas no README estão em dia? | Leitura |
 

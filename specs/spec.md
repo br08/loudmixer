@@ -1,7 +1,7 @@
 # Especificação do LoudMixer
 
 O que o LoudMixer precisa fazer e por quê. Como e quando construir está em
-[tasks/plan.md](../tasks/plan.md). Os códigos (R1, Q1, D1, A1) servem para citar
+[tasks/plan.md](../tasks/plan.md). Os códigos (R1, Q1, D1, A2) servem para citar
 um item no plano, em issues e em PRs.
 
 ## Problema
@@ -54,6 +54,7 @@ distorção agressiva.
 | D3 | Para um app passar de 100%, o APO sobe até o maior ganho pedido, e os outros apps são atenuados para compensar | O APO aplica um ganho só à mistura do dispositivo ([#9](https://github.com/br08/loudmixer/issues/9)) |
 | D4 | Um app que abre começa no volume que já tinha no Windows | Garante Q1 quando outro app está acima de 100% |
 | D5 | No Linux, a libpulse é o backend padrão, e o PipeWire nativo é experimental | A libpulse atende PulseAudio e PipeWire (via `pipewire-pulse`) |
+| D6 | O `.deb` atende o Debian 12, o Ubuntu 24.04 e as versões mais novas dos dois | O Ubuntu 22.04 traz Qt 6.2 e CMake 3.22, abaixo dos mínimos do projeto (6.4 e 3.24) |
 
 As decisões técnicas de compilação e bibliotecas estão em
 [Desvios em relação ao plano](../docs/DESENVOLVIMENTO.md#desvios-em-relação-ao-plano).
@@ -71,7 +72,6 @@ Esperam uma decisão de quem mantém o projeto.
 
 | | Questão | O que se sabe |
 |---|---|---|
-| A1 | Quais distros o `.deb` atende? | O README promete Debian 12 e Ubuntu 22.04. O pacote da v0.1.0 não instala em nenhum dos dois, e o Ubuntu 22.04 traz Qt 6.2 e CMake 3.22, abaixo dos mínimos do projeto. **Recomendação:** gerar o pacote no Debian 12 e trocar o Ubuntu 22.04 pelo 24.04 no README |
 | A2 | Qual licença o projeto usa? | O repositório é público e não tem licença. O Qt é usado sob LGPL, com link dinâmico |
 | A3 | Qual certificado assina os binários do Windows, OV ou EV? | Assinar já está decidido; falta escolher e comprar ([#10](https://github.com/br08/loudmixer/issues/10)) |
 | A4 | O botão de boost deve sumir nos dispositivos de cabo virtual? | Ele aparece, mas não tem utilidade neles ([#1](https://github.com/br08/loudmixer/issues/1)) |

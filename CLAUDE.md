@@ -86,7 +86,8 @@ tools/windows-dev.sh           # compila e abre o app
 
 - Uma branch `tipo/descricao` por mudança, com PR e squash na `main`. Títulos no
   formato Conventional Commits, em português: `fix(ui): …`.
-- A CI roda em todo push e PR: Linux, Linux com ASan e UBSan, e Windows.
+- A CI roda em todo push e PR: Linux, instalação do `.deb` em cada distro
+  atendida, Linux com ASan e UBSan, e Windows.
 - O [README.md](README.md) é para quem usa o app; o
   [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md), para quem o desenvolve.
 - A documentação descreve o estado atual e precisa fazer sentido para quem não
