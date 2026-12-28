@@ -13,7 +13,8 @@ Baixe a versão mais recente na página de
 ### Windows (64 bits)
 
 - **Instalador:** `loudmixer-<versão>-win64.exe`. Instalar uma versão nova
-  por cima da antiga mantém as configurações e o boost ligado.
+  por cima da antiga mantém as configurações, o boost e o *Iniciar com o
+  sistema* ligados.
 - **Portátil:** `loudmixer-<versão>-win64.zip`. Descompacte e rode o
   `loudmixer.exe` da pasta `bin`.
 

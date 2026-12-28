@@ -79,6 +79,35 @@ if(WIN32)
     set(CPACK_NSIS_EXECUTABLES_DIRECTORY "bin")
     set(CPACK_NSIS_MUI_FINISHPAGE_RUN "loudmixer.exe")
     set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
+    # O desinstalador das versões 0.1.0 e 0.1.1 apaga a entrada de auto-start
+    # também na atualização. Quem o chama é o instalador novo, no .onInit, e o
+    # CPack não tem um gancho ali: usa uma cópia do template dele que guarda a
+    # entrada antes da chamada e a devolve depois.
+    set(_nsis_template "${CMAKE_ROOT}/Modules/Internal/CPack/NSIS.template.in")
+    set(_run_old_uninstaller [=[  ExecWait '"$0" /S _?=$3']=])
+    file(READ "${_nsis_template}" _nsis)
+    string(FIND "${_nsis}" "${_run_old_uninstaller}" _pos)
+    if(_pos EQUAL -1)
+        message(FATAL_ERROR "O CMake mudou a chamada ao desinstalador antigo em "
+            "${_nsis_template}: atualize cmake/Packaging.cmake.")
+    endif()
+    # ClearErrors: sem a entrada, o ReadRegStr liga a flag de erro, e o template
+    # concluiria que o desinstalador falhou.
+    string(REPLACE "${_run_old_uninstaller}" [=[
+  ReadRegStr $4 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LoudMixer"
+  ClearErrors
+  ExecWait '"$0" /S _?=$3'
+  StrCmp $4 "" +2
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LoudMixer" "$4"]=] _nsis "${_nsis}")
+    file(WRITE "${PROJECT_BINARY_DIR}/cpack/NSIS.template.in" "${_nsis}")
+    set(CPACK_MODULE_PATH "${PROJECT_BINARY_DIR}/cpack")
+    # O instalador não segue a pasta da versão anterior: a entrada de auto-start,
+    # se houver, passa a apontar para a pasta escolhida agora.
+    set(CPACK_NSIS_EXTRA_INSTALL_COMMANDS [=[
+  ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LoudMixer"
+  StrCmp $R0 "" +2
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LoudMixer" '"$INSTDIR\bin\loudmixer.exe" --minimized'
+]=])
     # APO (boost do sistema). O audiodg mantém o loudmixer_apo.dll carregado
     # enquanto o boost está ativo em algum dispositivo: o arquivo não pode ser
     # sobrescrito nem apagado, mas pode ser renomeado. O renomeado some no
@@ -98,7 +127,8 @@ if(WIN32)
     # Desinstalação: tira o APO de todos os dispositivos e restaura o áudio
     # como era, antes de apagar os arquivos (a ferramenta ainda existe). Na
     # atualização, o instalador novo roda este desinstalador em modo silencioso
-    # e no próprio lugar ($EXEDIR = $INSTDIR): aí o boost é mantido.
+    # e no próprio lugar ($EXEDIR = $INSTDIR): aí o boost e o auto-start são
+    # mantidos.
     set(CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS [=[
   IfSilent 0 lm_apo_remove
   StrCmp "$EXEDIR" "$INSTDIR" 0 lm_apo_remove
@@ -119,9 +149,9 @@ lm_apo_remove:
   # depois: apaga antes, para a chave-mãe, compartilhada com o APO, sair vazia.
   DeleteRegKey HKLM "Software\LoudMixer\LoudMixer"
   DeleteRegKey /ifempty HKLM "Software\LoudMixer"
-lm_apo_done:
   # Remove a entrada de auto-start.
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LoudMixer"
+lm_apo_done:
 ]=])
     string(JOIN "" CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS ${CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS})
 elseif(UNIX AND NOT APPLE)

@@ -124,3 +124,58 @@ jobs:
           path: |
             build/loudmixer-*-win64.exe
             build/loudmixer-*-win64.zip
+
+  windows-install:
+    # Atualizar mantém o "Iniciar com o sistema", e desinstalar o remove?
+    # Instala de verdade: a máquina da CI é descartada no fim.
+    needs: windows
+    runs-on: windows-2022
+    # Uma caixa de mensagem do instalador ficaria esperando um clique.
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Versão instalada antes de atualizar; "atual" é a deste commit.
+        de: ['v0.1.0', 'v0.1.1', 'atual']
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: loudmixer-windows
+          path: novo
+      - name: Baixar a versão anterior
+        if: matrix.de != 'atual'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download ${{ matrix.de }} --repo ${{ github.repository }} --pattern '*-win64.exe' --dir antigo
+      - name: Atualizar e desinstalar
+        run: |
+          $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          $padrao = "$env:ProgramFiles\LoudMixer"
+          $novo = (Get-Item novo\*-win64.exe).FullName
+          $antigo = if (Test-Path antigo) { (Get-Item antigo\*-win64.exe).FullName } else { $novo }
+          if (-not (Test-Path $run)) { New-Item $run | Out-Null }
+
+          function Entrada($pasta) { "`"$pasta\bin\loudmixer.exe`" --minimized" }
+          function Conferir($etapa, $pasta, $instalado, $entrada) {
+            $valor = (Get-ItemProperty $run).LoudMixer
+            if ((Test-Path "$pasta\bin\loudmixer.exe") -ne $instalado) { throw "${etapa}: instalado em $pasta deveria ser $instalado" }
+            if ($valor -ne $entrada) { throw "${etapa}: a entrada deveria ser [$entrada], mas é [$valor]" }
+            "ok: $etapa"
+          }
+
+          # Sem /D, o instalador usa a pasta padrão, mesmo que a versão anterior
+          # esteja em outra: a entrada precisa acompanhar.
+          foreach ($caso in @(
+              @{ Nome = 'opção desligada'; Pasta = $padrao; Ligada = $false }
+              @{ Nome = 'opção ligada'; Pasta = $padrao; Ligada = $true }
+              @{ Nome = 'opção ligada, em outra pasta'; Pasta = 'C:\LoudMixer'; Ligada = $true })) {
+            Start-Process $antigo "/S /D=$($caso.Pasta)" -Wait
+            if ($caso.Ligada) { Set-ItemProperty $run LoudMixer (Entrada $caso.Pasta) }
+            Conferir "$($caso.Nome): instalar" $caso.Pasta $true $(if ($caso.Ligada) { Entrada $caso.Pasta })
+
+            Start-Process $novo '/S' -Wait
+            Conferir "$($caso.Nome): atualizar" $padrao $true $(if ($caso.Ligada) { Entrada $padrao })
+
+            Start-Process "$padrao\Uninstall.exe" '/S' -Wait
+            Conferir "$($caso.Nome): desinstalar" $padrao $false $null
+          }
