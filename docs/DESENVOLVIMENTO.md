@@ -198,6 +198,10 @@ desenvolver sem áudio.
 - **Cabo virtual** (VB-Audio Cable): testado manualmente no Windows real.
 - **CI no GitHub**: os jobs Linux, Linux com sanitizers e Windows passam e
   geram o `.deb`, o instalador NSIS e o ZIP.
+- **Início com o sistema na atualização do Windows**: o job `windows-install` da
+  CI instala, atualiza e desinstala em modo silencioso, a partir da 0.1.0, da
+  0.1.1 e do próprio instalador. Atualizar mantém a opção ligada ou desligada,
+  mesmo quando a pasta muda, e desinstalar a remove.
 - **Pacote `.deb`** gerado no Debian 12: instala, e o `loudmixer --help` roda, em
   contêineres do Debian 12 e 13 e do Ubuntu 24.04 e 26.04.
 
@@ -212,6 +216,8 @@ desenvolver sem áudio.
 - Reconexão automática do Pulse após o servidor reiniciar.
 - Geração de AppImage e Flatpak (scripts prontos, não executados).
 - Suspender/hibernar.
+- Atualização com o boost ligado, desde que o instalador passou a preservar o
+  *Iniciar com o sistema* (a CI não tem dispositivo de áudio).
 
 ## Desvios em relação ao plano
 
