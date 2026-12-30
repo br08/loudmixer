@@ -122,6 +122,21 @@ issues e dos comentários do código.
 
 ## Boost no Windows
 
+### Contar com a cadeia de efeitos do Realtek depois de reiniciar (2026-12-30)
+
+- **Resultado:** depois de *Iniciar > Reiniciar*, o valor do EFX em `FxProperties`
+  voltou ao original do fabricante, sem o LoudMixer. O app mostra "Boost removido",
+  embora o APO tenha sido carregado e processado o som com o ganho salvo. O boost
+  sumiu em duas de duas reinicializações.
+- **Por quê:** não foi o `uninstall`, que apagaria o backup, e o backup continua no
+  registro. Causa provável: o driver ou um serviço do fabricante restaura a cadeia
+  ao iniciar o Windows, depois de o Windows já a ter lido.
+- **Use:** ainda sem solução. Para testar, use *Reiniciar*: desligar e ligar com a
+  Inicialização Rápida retoma o mesmo `audiodg.exe` e não reproduz a falha. A data
+  de alteração da `FxProperties` não indica quando o LoudMixer saiu, porque a chave
+  também é regravada quando um som começa ou para.
+- **Fonte:** [issue #5](https://github.com/br08/loudmixer/issues/5).
+
 ### Reaproveitar objetos COM depois que o áudio reinicia (2026-11-13)
 
 - **Resultado:** as chamadas ao enumerador e aos objetos de volume passam a falhar.
