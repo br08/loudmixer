@@ -54,6 +54,8 @@ boost pelo app, conferir com `loudmixer-apo-setup status` e desligar.
 - [ ] Conteúdo com DRM, no Edge e num app da Microsoft Store (#8).
 - [ ] Chamada no Teams ou no Discord: as amostras passam pelo APO? (#3)
 - [ ] Atualização de driver: o app avisa, mostra "Boost removido" e religa (#5).
+- [x] Reiniciar o Windows com o boost ligado (W6): falhou no alto-falante Realtek,
+      que perdeu o LoudMixer da cadeia de efeitos (#5).
 - [ ] Suspender e hibernar: o som volta com o mesmo ganho.
 - [ ] Horas de áudio contínuo mudando o ganho, sem falhas no som nem reinício do
       `audiodg` no log `Microsoft-Windows-Audio/Operational` (#2).
@@ -65,6 +67,12 @@ docs/DESENVOLVIMENTO.md.
 
 ## Fase 7: tornar o boost do Windows mais robusto
 
+- [ ] Manter o boost depois de reiniciar o Windows (#5). Primeiro, descobrir o que
+      restaura a cadeia de efeitos do Realtek (por exemplo, com o registro de boot
+      do Process Monitor) e se isso se repete em toda reinicialização. Só depois
+      escolher a correção: religar exige administrador, então o app não consegue
+      fazer isso sozinho no login. Uma opção é uma tarefa agendada que confira a
+      cadeia a cada boot. Pronto quando o W6 do RUBRIC é "sim" no Realtek.
 - [ ] Avisar quando o boost está ligado, mas sem efeito: há áudio tocando, e o
       `heartbeat` do APO não anda. Hoje o app só olha o registro e mostraria
       "Boost ligado" (#4, #5). Passa por `SystemBoostState`, `WasapiBackend`,

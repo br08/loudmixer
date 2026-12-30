@@ -61,7 +61,7 @@ De W3 em diante, só num Windows real e com autorização. A exceção é o job
 | W3 | Com o boost ligado, o áudio passa pelo APO? | `loudmixer-apo-setup status default`, com som tocando |
 | W4 | Desligar o boost devolve o dispositivo ao estado original? | `loudmixer-apo-setup list` igual antes de ligar e depois de desligar |
 | W5 | Se nenhum estágio funciona no dispositivo, o `install` sai com o código 3 e o restaura? | `loudmixer-apo-setup install` num dispositivo assim |
-| W6 | O ganho continua valendo com o app fechado e depois de reiniciar o Windows? | À mão |
+| W6 | O ganho continua valendo com o app fechado e depois de reiniciar o Windows? | À mão, com *Iniciar > Reiniciar* (desligar e ligar com a Inicialização Rápida não conta). Depois do login, `loudmixer-apo-setup list` ainda mostra `LoudMixer` na cadeia, e o `status`, com som tocando, mostra o ganho de antes |
 | W7 | O app avisa quando o boost cai por fora? | Desligue os aprimoramentos de áudio nas configurações do Windows |
 | W8 | Atualizar mantém o boost e o *Iniciar com o sistema* ligados, e desinstalar restaura os dispositivos e remove a entrada de início, sem sobras? | *Iniciar com o sistema*: job *windows-install* da CI. Boost: instalador gerado, por cima da versão anterior |
 | W9 | O teste contra o áudio real passa? | `WasapiApoLiveTest` com `LOUDMIXER_LIVE_TESTS=1` e o boost ligado |
