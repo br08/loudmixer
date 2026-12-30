@@ -126,7 +126,8 @@ issues e dos comentários do código.
 
 - **Resultado:** depois de *Iniciar > Reiniciar*, o valor do EFX em `FxProperties`
   voltou ao original do fabricante, sem o LoudMixer. O app mostra "Boost removido",
-  embora o APO tenha sido carregado e processado o som com o ganho salvo.
+  embora o APO tenha sido carregado e processado o som com o ganho salvo. O boost
+  sumiu em duas de duas reinicializações.
 - **Por quê:** não foi o `uninstall`, que apagaria o backup, e o backup continua no
   registro. Causa provável: o driver ou um serviço do fabricante restaura a cadeia
   ao iniciar o Windows, depois de o Windows já a ter lido.

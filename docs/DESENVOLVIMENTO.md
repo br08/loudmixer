@@ -190,10 +190,11 @@ desenvolver sem áudio.
   tentativa. Com um tom baixo, o pico medido pelo APO depois do ganho foi de 0,029
   em 100% para 0,063 em 200% e voltou a 0,032 em 100%.
 - **Boost depois de reiniciar o Windows** (Windows 11 real, com a 0.1.2, critério
-  W6 do RUBRIC): **falhou no alto-falante Realtek**, no estágio EFX. O ganho de
-  150% foi mantido e o APO processou o som tocado depois do login, mas o LoudMixer
-  não estava mais na cadeia de efeitos do dispositivo, e o app mostrou "Boost
-  removido". No fone Bluetooth, no estágio MFX, o LoudMixer continuou na cadeia.
+  W6 do RUBRIC): **falhou no alto-falante Realtek**, no estágio EFX, em duas de
+  duas reinicializações. O app mostrou "Boost removido" e foi preciso religar. Na
+  segunda, conferida no registro, o LoudMixer não estava mais na cadeia de efeitos,
+  embora o ganho de 150% tenha sido mantido e o APO tenha processado o som tocado
+  depois do login. No fone Bluetooth, no estágio MFX, ele continuou na cadeia.
   Ver [#5](https://github.com/br08/loudmixer/issues/5).
 - **Boost pelo app no Windows real**: os botões ligam e desligam o APO (com
   UAC) e indicam quando os aprimoramentos de áudio são desligados nas
@@ -224,8 +225,7 @@ desenvolver sem áudio.
   e desligado, o soft-clip com som alto e a restauração do dispositivo ao
   desligar.
 - **Boost depois de reiniciar o Windows**: o que tira o LoudMixer da cadeia do
-  Realtek, se isso acontece em toda reinicialização, o ganho com o app fechado e a
-  reprodução no fone Bluetooth.
+  Realtek, o ganho com o app fechado e a reprodução no fone Bluetooth.
 - **APO** em DAC USB e HDMI, e com conteúdo protegido por DRM.
 - **Backend PipeWire nativo**: compila, mas o ambiente de desenvolvimento não
   tinha daemon PipeWire. Só o caminho de erro foi testado.
